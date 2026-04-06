@@ -7,8 +7,6 @@ import { ExternalLink, Folder, Star } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
 export function Projects() {
-  const allTags = Array.from(new Set(projects.flatMap((p) => p.techStack)));
-
   const featured = projects.filter((p) => p.featured);
   const other = projects.filter((p) => !p.featured);
 
