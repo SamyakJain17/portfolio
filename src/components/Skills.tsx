@@ -2,62 +2,64 @@
 
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { skillCategories } from "@/data/resume";
-import {
-  Server, Radio, Search, Cloud, Database, Puzzle,
-  Layout, Terminal, Brain,
-} from "lucide-react";
-
-const iconMap: Record<string, React.ElementType> = {
-  server: Server,
-  radio: Radio,
-  search: Search,
-  cloud: Cloud,
-  database: Database,
-  puzzle: Puzzle,
-  layout: Layout,
-  terminal: Terminal,
-  brain: Brain,
-};
+import { proofPoints, skillClusters } from "@/data/resume";
 
 export function Skills() {
   return (
     <section id="skills" className="section-padding">
-      <div className="max-w-6xl mx-auto">
+      <div className="shell">
         <AnimatedSection>
-          <SectionHeading number="02" title="Skills & Technologies" />
+          <SectionHeading
+            number="02"
+            title="Core expertise shaped around architecture, scale, and delivery."
+            description="Instead of listing every tool, the focus here is on the systems capability I bring to a team and the technologies I use to deliver it."
+          />
         </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, i) => {
-            const Icon = iconMap[category.icon] || Server;
-            return (
-              <AnimatedSection key={category.name} delay={i * 0.08}>
-                <div className="glass-card p-6 h-full group">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 rounded-lg bg-accent/10 text-accent group-hover:bg-accent/20 transition-colors">
-                      <Icon size={20} />
+        <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
+          <AnimatedSection delay={0.08}>
+            <div className="section-card hud-frame data-grid sticky top-24 rounded-[2rem] p-8">
+              <div className="panel-header">
+                <span>System Snapshot</span>
+                <span>Telemetry</span>
+              </div>
+              <div className="mt-6 space-y-5">
+                {proofPoints.map((point) => (
+                  <div key={point.label} className="border-b border-white/8 pb-5 last:border-none last:pb-0">
+                    <div className="text-[0.68rem] uppercase tracking-[0.28em] text-[var(--primary)]" style={{ fontFamily: "var(--font-ibm-mono)" }}>
+                      Readout
                     </div>
-                    <h3 className="font-semibold text-[var(--foreground)] text-sm">
-                      {category.name}
-                    </h3>
+                    <div className="headline-serif mt-2 text-4xl text-[var(--foreground)]">{point.value}</div>
+                    <div className="mt-2 text-sm leading-6 text-muted">{point.label}</div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {category.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-3 py-1 text-xs font-mono text-[var(--muted)] bg-[var(--section-bg)] 
-                                   rounded-full border border-[var(--card-border)] 
-                                   hover:border-accent hover:text-accent transition-all cursor-default"
-                      >
-                        {skill}
+                ))}
+              </div>
+            </div>
+          </AnimatedSection>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {skillClusters.map((cluster, index) => (
+              <AnimatedSection key={cluster.title} delay={0.1 + index * 0.08}>
+                <div className="section-card hud-frame group h-full rounded-[2rem] p-7 transition duration-300 hover:-translate-y-1 hover:border-[rgba(96,234,255,0.26)]">
+                  <div className="panel-header">
+                    <span>Capability {String(index + 1).padStart(2, "0")}</span>
+                    <span className="text-[var(--accent)]">Active</span>
+                  </div>
+                  <h3 className="mt-4 text-2xl font-semibold leading-tight text-[var(--foreground)]">
+                    {cluster.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-muted">{cluster.summary}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {cluster.tools.map((tool) => (
+                      <span key={tool} className="tech-pill rounded-full px-3 py-2 text-xs transition duration-300 group-hover:border-[rgba(139,255,176,0.25)]">
+                        {tool}
                       </span>
                     ))}
                   </div>
                 </div>
               </AnimatedSection>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

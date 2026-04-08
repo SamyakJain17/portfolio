@@ -1,48 +1,42 @@
-import { Heart } from "lucide-react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { personalInfo } from "@/data/resume";
 
 export function Footer() {
   return (
-    <footer className="py-8 px-6 text-center border-t border-[var(--card-border)]">
-      <div className="max-w-4xl mx-auto">
-        {/* Social links */}
-        <div className="flex justify-center gap-5 mb-6 md:hidden">
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--muted)] hover:text-accent transition-colors"
-            aria-label="GitHub"
-          >
-            <FaGithub size={18} />
-          </a>
-          <a
-            href={personalInfo.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--muted)] hover:text-accent transition-colors"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedin size={18} />
-          </a>
-          <a
-            href={personalInfo.twitter}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--muted)] hover:text-accent transition-colors"
-            aria-label="Twitter/X"
-          >
-            <FaXTwitter size={18} />
-          </a>
-        </div>
+    <footer className="pb-10">
+      <div className="shell">
+        <div className="divider mb-8" />
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-sm uppercase tracking-[0.32em] text-[var(--primary)]" style={{ fontFamily: "var(--font-ibm-mono)" }}>
+              Samyak Jain
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+            </p>
+          </div>
 
-        <p className="text-xs font-mono text-[var(--muted)] flex items-center justify-center gap-1">
-          Built with <Heart size={12} className="text-accent fill-accent" /> by {personalInfo.name}
-        </p>
-        <p className="text-xs font-mono text-[var(--muted-foreground)] mt-1">
-          Next.js · TypeScript · Tailwind CSS
-        </p>
+          <div className="flex items-center gap-3">
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="secondary-button !h-11 !w-11 !rounded-full !px-0"
+            >
+              <FaLinkedinIn size={16} />
+            </a>
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="secondary-button !h-11 !w-11 !rounded-full !px-0"
+            >
+              <FaGithub size={16} />
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

@@ -1,288 +1,47 @@
 export const personalInfo = {
   name: "Samyak Jain",
   title: "Principal Software Engineer",
-  subtitle: "Java Full Stack · Cloud-Native · Distributed Systems",
+  location: "Jaipur, Rajasthan, India",
   email: "jainsamyak550@gmail.com",
   phone: "+91 9460762137",
-  location: "Jaipur, Rajasthan, India",
   linkedin: "https://www.linkedin.com/in/samyak--jain/",
   github: "https://github.com/SamyakJain17",
-  twitter: "https://twitter.com/jainsamyak550",
   resumeUrl: "/resume.pdf",
-  bio: "Principal Software Engineer with 5+ years of experience designing and scaling cloud-native, distributed systems. Deep expertise in Java, Spring Boot, microservices, Apache Kafka, Redis, and event-driven architectures across AWS and Azure. Skilled in writing high-concurrency, multithreaded backend services and applying SOLID principles and design patterns to build maintainable, production-grade platforms at scale.",
+  heroTag:
+    "I build cloud-native systems that stay fast, reliable, and extensible as products scale.",
+  heroHeadline: "Engineering distributed platforms with product-level impact.",
+  heroSummary:
+    "Principal Software Engineer with 5+ years of experience across Java, Spring Boot, AWS, Azure, Kafka, and Redis. I turn architecture-heavy backend problems into resilient platforms, cleaner developer workflows, and measurable business outcomes.",
   shortBio:
-    "I architect cloud-native distributed systems that scale. Currently building enterprise platforms with Java, Spring Boot, and AWS — turning complex business requirements into elegant, high-performance solutions.",
+    "My work sits at the intersection of architecture, performance, and product impact. I care about systems that scale cleanly, teams that ship confidently, and software that remains easy to evolve long after launch.",
+  availability:
+    "Open to senior backend, platform, and cloud-native engineering opportunities.",
 };
 
-export const roles = [
-  "Principal Software Engineer",
-  "Java Full Stack Developer",
-  "Cloud-Native Architect",
-  "Distributed Systems Engineer",
-  "Backend Specialist",
+export const navLinks = [
+  { name: "About", href: "#about" },
+  { name: "Expertise", href: "#skills" },
+  { name: "Work", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Contact", href: "#contact" },
 ];
 
-export interface Experience {
-  id: string;
-  company: string;
-  location: string;
-  roles: {
-    title: string;
-    period: string;
-  }[];
-  highlights: string[];
-}
-
-export const experiences: Experience[] = [
-  {
-    id: "infoobjects",
-    company: "InfoObjects Inc.",
-    location: "Jaipur, Rajasthan",
-    roles: [
-      { title: "Principal Software Engineer – Java Full Stack", period: "Oct 2025 – Present" },
-      { title: "Senior Software Engineer", period: "May 2024 – Sep 2025" },
-    ],
-    highlights: [
-      "Architected and owned a cloud-native recommendation platform serving enterprise-scale workloads, increasing user engagement by 30% through intelligent, context-aware suggestions backed by Elasticsearch and Redis for low-latency data retrieval.",
-      "Led system design, data modeling, and performance optimization using Spring Boot, DynamoDB, and Elasticsearch; applied SOLID principles and design patterns (Strategy, Factory, Observer) to keep services modular, testable, and easy to extend.",
-      "Migrated container workloads from ECS to AWS EKS (Kubernetes), configuring auto-scaling, health checks, and rolling deployments — reducing deployment time by 40% and improving production resilience.",
-      "Implemented a high-volume, event-driven notification system using AWS Lambda, SNS, SQS, and DynamoDB, with EventBridge for event routing and orchestration — handling large-scale asynchronous workloads with dead-letter queue support.",
-      "Designed and built multithreaded backend services handling concurrent request processing; used thread pooling, locks, and concurrent data structures to eliminate race conditions and maximize throughput under peak load.",
-      "Acted as technical owner across services, conducting architectural reviews, enforcing SOLID best practices, and mentoring engineers across experience levels.",
-    ],
-  },
-  {
-    id: "thoughtpearls",
-    company: "Thoughtpearls Infotech Private Limited",
-    location: "Jaipur, Rajasthan",
-    roles: [
-      { title: "Senior Software Developer", period: "Jan 2023 – May 2024" },
-      { title: "Software Developer – Java", period: "Sep 2020 – Jan 2023" },
-    ],
-    highlights: [
-      "Progressed from Software Developer to Senior Software Developer, taking increasing ownership of backend architecture, platform scalability, and security.",
-      "Designed and developed a modular, extensible AI-driven platform enabling dynamic application workflows using Java, Spring Boot, AWS, and Azure; applied design patterns (Builder, Singleton, Abstract Factory) and SOLID principles across core modules.",
-      "Architected secure, multi-tenant authentication and authorization using Auth0, improving access control and tenant isolation across organizations.",
-      "Automated large-scale cloud infrastructure provisioning using Azure Marketplace offers and ARM templates, reducing environment setup time by 80%.",
-      "Designed and implemented backend microservices supporting secure transaction flows, GraphQL APIs, and blockchain-integrated workflows; introduced Redis caching for frequently accessed reference data, significantly reducing database load and improving API response times.",
-      "Built multithreaded, concurrent data processing services leveraging ExecutorService and CompletableFuture for non-blocking async operations — improving throughput on data-intensive workflows.",
-      "Established robust testing strategies using JUnit, MockMvc, and integration testing, increasing test coverage by 30%.",
-      "Led code reviews, refactoring initiatives, and mentored junior developers, improving overall team productivity.",
-    ],
-  },
+export const proofPoints = [
+  { label: "Years building production systems", value: "5+" },
+  { label: "Engagement lifted on recommendation engine", value: "30%" },
+  { label: "Faster cloud environment setup", value: "80%" },
+  { label: "Higher learner engagement on AI platform", value: "40%" },
 ];
 
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  longDescription: string;
-  techStack: string[];
-  highlights: string[];
-  github?: string;
-  live?: string;
-  featured: boolean;
-}
-
-export const projects: Project[] = [
-  {
-    id: "edupearl",
-    title: "Edupearl – AI-Powered Learning Platform",
-    description:
-      "An AI-enabled learning platform providing real-time assistance for students, interviews, and assessments.",
-    longDescription:
-      "Developed an AI-enabled learning platform providing real-time assistance for students, interviews, and assessments. Improved user engagement by 40% through features such as image and PDF-based test generation, multilingual audio support, OCR-based content extraction, and intelligent personalization.",
-    techStack: ["Spring Boot", "Azure AI", "Redis", "Apache Kafka", "OCR", "Multilingual Audio"],
-    highlights: [
-      "Improved user engagement by 40%",
-      "Image and PDF-based test generation",
-      "Multilingual audio support",
-      "OCR-based content extraction",
-      "Intelligent personalization engine",
-      "Redis caching for session state",
-      "Apache Kafka for async event handling",
-    ],
-    featured: true,
-  },
-  {
-    id: "recommendation-platform",
-    title: "Enterprise Recommendation Platform",
-    description:
-      "Cloud-native recommendation engine serving enterprise-scale workloads with intelligent, context-aware suggestions.",
-    longDescription:
-      "Architected and owned a cloud-native recommendation platform serving enterprise-scale workloads. Increased user engagement by 30% through intelligent, context-aware suggestions backed by Elasticsearch and Redis for low-latency data retrieval.",
-    techStack: ["Java", "Spring Boot", "Elasticsearch", "Redis", "DynamoDB", "AWS EKS"],
-    highlights: [
-      "30% increase in user engagement",
-      "Enterprise-scale workloads",
-      "Context-aware suggestions",
-      "Low-latency data retrieval with Elasticsearch & Redis",
-      "Migrated from ECS to EKS (Kubernetes)",
-    ],
-    featured: true,
-  },
-  {
-    id: "notification-system",
-    title: "Event-Driven Notification System",
-    description:
-      "High-volume event-driven notification system handling large-scale asynchronous workloads.",
-    longDescription:
-      "Implemented a high-volume, event-driven notification system using AWS Lambda, SNS, SQS, and DynamoDB, with EventBridge for event routing and orchestration — handling large-scale asynchronous workloads with dead-letter queue support.",
-    techStack: ["AWS Lambda", "SNS", "SQS", "DynamoDB", "EventBridge"],
-    highlights: [
-      "High-volume event processing",
-      "EventBridge for routing & orchestration",
-      "Dead-letter queue support",
-      "Fully serverless architecture",
-    ],
-    featured: true,
-  },
-  {
-    id: "ai-platform",
-    title: "AI-Driven Workflow Platform",
-    description:
-      "Modular, extensible AI-driven platform enabling dynamic application workflows.",
-    longDescription:
-      "Designed and developed a modular, extensible AI-driven platform enabling dynamic application workflows using Java, Spring Boot, AWS, and Azure. Applied design patterns (Builder, Singleton, Abstract Factory) and SOLID principles across core modules.",
-    techStack: ["Java", "Spring Boot", "AWS", "Azure", "Auth0", "GraphQL"],
-    highlights: [
-      "Multi-tenant authentication with Auth0",
-      "Dynamic application workflows",
-      "Azure Marketplace integration",
-      "80% reduction in environment setup time",
-    ],
-    featured: true,
-  },
-  {
-    id: "blockchain-services",
-    title: "Blockchain-Integrated Microservices",
-    description:
-      "Backend microservices supporting secure transaction flows and blockchain-integrated workflows.",
-    longDescription:
-      "Designed and implemented backend microservices supporting secure transaction flows, GraphQL APIs, and blockchain-integrated workflows. Introduced Redis caching for frequently accessed reference data, significantly reducing database load.",
-    techStack: ["Java", "Spring Boot", "GraphQL", "Redis", "Blockchain"],
-    highlights: [
-      "Secure transaction flows",
-      "GraphQL API design",
-      "Redis caching layer",
-      "Reduced database load significantly",
-    ],
-    featured: false,
-  },
-  {
-    id: "contact-demo",
-    title: "Contact Management API",
-    description: "Spring Boot REST API for contact management with full CRUD operations.",
-    longDescription:
-      "Built a Spring Boot REST API for contact management demonstrating clean architecture, RESTful design principles, and proper error handling.",
-    techStack: ["Java", "Spring Boot", "REST API"],
-    highlights: ["Clean architecture", "Full CRUD operations", "RESTful design"],
-    github: "https://github.com/SamyakJain17/ContactDemoApp",
-    featured: false,
-  },
+export const profileHighlights = [
+  "Own platform-level architecture for cloud-native, event-driven products built on Java and Spring Boot.",
+  "Design for concurrency, fault tolerance, and operational clarity across microservices, queues, caches, and search layers.",
+  "Balance engineering depth with product outcomes, translating backend complexity into smoother user experiences and stronger team velocity.",
 ];
 
-export interface SkillCategory {
-  name: string;
-  icon: string;
-  skills: string[];
-}
-
-export const skillCategories: SkillCategory[] = [
-  {
-    name: "Backend & Architecture",
-    icon: "server",
-    skills: [
-      "Java",
-      "Spring Boot",
-      "Hibernate",
-      "Microservices",
-      "REST APIs",
-      "GraphQL",
-      "Multithreading",
-      "Concurrency",
-    ],
-  },
-  {
-    name: "Messaging & Streaming",
-    icon: "radio",
-    skills: [
-      "Apache Kafka",
-      "AWS SQS",
-      "AWS SNS",
-      "AWS EventBridge",
-      "Event-Driven Architecture",
-    ],
-  },
-  {
-    name: "Caching & Search",
-    icon: "search",
-    skills: ["Redis", "Elasticsearch", "Vector Databases"],
-  },
-  {
-    name: "Cloud Platforms",
-    icon: "cloud",
-    skills: [
-      "AWS ECS",
-      "AWS EKS",
-      "AWS Lambda",
-      "API Gateway",
-      "DynamoDB",
-      "S3",
-      "IAM",
-      "CloudWatch",
-      "Cognito",
-      "Azure VMs",
-      "Azure Blob Storage",
-      "Azure Key Vault",
-      "Azure Monitor",
-      "Azure AI Foundry",
-    ],
-  },
-  {
-    name: "Databases",
-    icon: "database",
-    skills: ["MySQL", "MariaDB", "DynamoDB", "Elasticsearch", "Vector Databases"],
-  },
-  {
-    name: "Design & Principles",
-    icon: "puzzle",
-    skills: [
-      "SOLID Principles",
-      "Factory Pattern",
-      "Strategy Pattern",
-      "Observer Pattern",
-      "Builder Pattern",
-      "Singleton Pattern",
-      "Abstract Factory",
-    ],
-  },
-  {
-    name: "Frontend",
-    icon: "layout",
-    skills: ["React.js", "JavaScript", "HTML", "CSS"],
-  },
-  {
-    name: "DevOps & Quality",
-    icon: "terminal",
-    skills: [
-      "Docker",
-      "Kubernetes (EKS)",
-      "Bamboo (CI/CD)",
-      "SonarCloud",
-      "Snyk",
-      "Kibana",
-      "Git",
-      "Maven",
-      "Linux",
-      "Agile/Scrum",
-    ],
-  },
-  {
-    name: "AI & Automation",
-    icon: "brain",
-    skills: ["LLM Integrations", "Vector-based Similarity Search", "Agentic Workflows"],
-  },
+export const achievements = [
+  "Rising Star Award for exceptional performance and technical excellence.",
+  "Star of the Quarter Award for consistent delivery of high-impact production systems.",
 ];
 
 export const education = {
@@ -292,15 +51,175 @@ export const education = {
   cgpa: "7.95",
 };
 
-export const achievements = [
-  "Recipient of Rising Star Award for exceptional performance and technical excellence.",
-  "Recipient of Star of the Quarter Award for consistent delivery of high-impact, production-grade solutions.",
+export interface SkillCluster {
+  title: string;
+  summary: string;
+  tools: string[];
+}
+
+export const skillClusters: SkillCluster[] = [
+  {
+    title: "Distributed Backend Engineering",
+    summary:
+      "Production-grade services designed for performance, maintainability, and clean extensibility.",
+    tools: ["Java", "Spring Boot", "Hibernate", "Microservices", "REST APIs", "GraphQL", "Concurrency"],
+  },
+  {
+    title: "Event-Driven Systems",
+    summary:
+      "Asynchronous architectures that decouple workloads, improve resilience, and support high-throughput flows.",
+    tools: ["Apache Kafka", "AWS SQS", "AWS SNS", "EventBridge", "AWS Lambda", "Dead-letter Queues"],
+  },
+  {
+    title: "Cloud & Platform Delivery",
+    summary:
+      "Infrastructure and deployment systems that keep products scalable, observable, and easier to operate.",
+    tools: ["AWS", "Azure", "EKS", "Docker", "DynamoDB", "CloudWatch", "CI/CD"],
+  },
+  {
+    title: "AI-Enabled Product Systems",
+    summary:
+      "Backend foundations for intelligent features, content extraction, personalization, and vector workflows.",
+    tools: ["Azure AI", "Redis", "Elasticsearch", "OCR", "LLM Integrations", "Vector Search"],
+  },
 ];
 
-export const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  impact: string;
+  metrics: string[];
+  stack: string[];
+  featured?: boolean;
+  github?: string;
+}
+
+export const projects: Project[] = [
+  {
+    id: "recommendation-platform",
+    title: "Enterprise Recommendation Platform",
+    category: "Cloud-native personalization engine",
+    summary:
+      "A recommendation system built for enterprise-scale workloads where latency, relevance, and maintainability all mattered.",
+    problem:
+      "The product needed to serve more contextual suggestions without slowing response times or making the architecture harder to evolve.",
+    solution:
+      "I architected the platform around Spring Boot services with Elasticsearch and Redis for fast retrieval, then led data modeling and service design using SOLID-driven modules that stayed testable as complexity grew.",
+    impact:
+      "The platform increased user engagement while giving the engineering team a clearer, more extensible foundation for future recommendation logic.",
+    metrics: ["30% lift in engagement", "Low-latency retrieval with Redis + Elasticsearch", "Architecture owned end-to-end"],
+    stack: ["Java", "Spring Boot", "Elasticsearch", "Redis", "DynamoDB", "AWS"],
+    featured: true,
+  },
+  {
+    id: "edupearl",
+    title: "Edupearl",
+    category: "AI-powered learning platform",
+    summary:
+      "An AI-enabled learning experience for students, interviews, and assessments with richer content inputs and better personalization.",
+    problem:
+      "The platform needed to keep learners engaged across different study formats while supporting image, PDF, audio, and multilingual workflows.",
+    solution:
+      "I built backend capabilities for image and PDF-based test generation, OCR-powered extraction, multilingual audio support, and personalization, supported by Azure AI services, Redis caching, and Kafka-driven async flows.",
+    impact:
+      "Learners got a more responsive and intelligent experience, and the product team gained room to expand AI features without sacrificing privacy or performance.",
+    metrics: ["40% higher user engagement", "OCR + multilingual support", "Kafka-backed async event handling"],
+    stack: ["Spring Boot", "Azure AI", "Redis", "Apache Kafka", "OCR"],
+    featured: true,
+  },
+  {
+    id: "notification-system",
+    title: "Event-Driven Notification System",
+    category: "Large-scale async orchestration",
+    summary:
+      "A high-volume notification pipeline designed to process asynchronous workloads reliably across multiple event sources.",
+    problem:
+      "Notification delivery had to stay dependable under heavy load while preserving traceability, retries, and operational safety.",
+    solution:
+      "I implemented a serverless event pipeline using Lambda, SNS, SQS, DynamoDB, and EventBridge, including dead-letter handling and orchestration patterns for safer failure recovery.",
+    impact:
+      "The system handled large-scale event traffic with stronger reliability and a cleaner operating model for asynchronous communication.",
+    metrics: ["High-volume processing", "Dead-letter queue support", "EventBridge-driven routing"],
+    stack: ["AWS Lambda", "SNS", "SQS", "DynamoDB", "EventBridge"],
+    featured: true,
+  },
+  {
+    id: "workflow-platform",
+    title: "AI-Driven Workflow Platform",
+    category: "Multi-tenant enterprise platform",
+    summary:
+      "A modular platform for dynamic enterprise workflows, secure tenant isolation, and faster cloud environment delivery.",
+    problem:
+      "The platform needed stronger security boundaries, a more extensible architecture, and a faster provisioning process for new tenant environments.",
+    solution:
+      "I designed modular backend services with Spring Boot, introduced Auth0-based multi-tenant access control, and automated infrastructure provisioning using Azure Marketplace offers and ARM templates.",
+    impact:
+      "The result was a more scalable platform architecture with tighter tenant isolation and dramatically faster setup for new deployments.",
+    metrics: ["80% faster environment setup", "Improved tenant isolation", "Modular SOLID-based architecture"],
+    stack: ["Java", "Spring Boot", "AWS", "Azure", "Auth0", "GraphQL"],
+    featured: true,
+  },
+  {
+    id: "contact-demo",
+    title: "Contact Management API",
+    category: "Clean backend API sample",
+    summary:
+      "A compact Spring Boot REST API showing clean architecture, CRUD design, and structured error handling.",
+    problem:
+      "I wanted a smaller public code sample that reflects my backend fundamentals without enterprise context getting in the way.",
+    solution:
+      "Built a focused REST API with clean service boundaries, practical CRUD flows, and consistent backend structure.",
+    impact:
+      "Useful as a public-facing code sample that complements my enterprise work.",
+    metrics: ["Clean architecture", "RESTful CRUD", "Public GitHub sample"],
+    stack: ["Java", "Spring Boot", "REST API"],
+    github: "https://github.com/SamyakJain17/ContactDemoApp",
+  },
+];
+
+export interface ExperienceEntry {
+  id: string;
+  company: string;
+  location: string;
+  timeframe: string;
+  roles: string[];
+  summary: string;
+  highlights: string[];
+}
+
+export const experiences: ExperienceEntry[] = [
+  {
+    id: "infoobjects",
+    company: "InfoObjects Inc.",
+    location: "Jaipur, Rajasthan",
+    timeframe: "May 2024 – Present",
+    roles: ["Principal Software Engineer – Java Full Stack", "Senior Software Engineer"],
+    summary:
+      "Leading architecture-heavy backend initiatives for enterprise workloads, with ownership across recommendations, notifications, cloud migration, and engineering quality.",
+    highlights: [
+      "Owned a recommendation platform that lifted user engagement by 30% using Spring Boot, Elasticsearch, Redis, and DynamoDB.",
+      "Migrated workloads from ECS to EKS, reducing deployment time by 40% and improving release resilience.",
+      "Built multithreaded backend services and event-driven notification flows that stayed stable under high concurrency.",
+      "Acted as a technical owner across services, driving architectural reviews and mentoring engineers.",
+    ],
+  },
+  {
+    id: "thoughtpearls",
+    company: "Thoughtpearls Infotech Private Limited",
+    location: "Jaipur, Rajasthan",
+    timeframe: "Sep 2020 – May 2024",
+    roles: ["Senior Software Developer", "Software Developer – Java"],
+    summary:
+      "Grew from developer to senior engineer while shaping secure backend architecture, AI-enabled workflows, and cloud automation across AWS and Azure.",
+    highlights: [
+      "Designed a modular AI-driven workflow platform with SOLID-aligned backend architecture.",
+      "Introduced secure multi-tenant authentication and authorization with Auth0.",
+      "Automated infrastructure provisioning through Azure Marketplace offers and ARM templates, cutting setup time by 80%.",
+      "Improved throughput on data-heavy services with CompletableFuture, ExecutorService, and stronger testing practices.",
+    ],
+  },
 ];
