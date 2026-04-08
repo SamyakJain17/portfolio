@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-manrope",
+  weight: "100 900",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-ibm-mono",
+  weight: "100 900",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Samyak Jain | Principal Software Engineer",
   description:
-    "Portfolio of Samyak Jain — Principal Software Engineer specializing in Java Full Stack, Cloud-Native, and Distributed Systems. 5+ years of experience building scalable enterprise platforms.",
+    "Premium portfolio of Samyak Jain, Principal Software Engineer specializing in distributed systems, cloud-native architecture, and high-performance backend platforms.",
   keywords: [
     "Samyak Jain",
     "Principal Software Engineer",
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Samyak Jain | Principal Software Engineer",
     description:
-      "Principal Software Engineer specializing in Java Full Stack, Cloud-Native, and Distributed Systems.",
+      "Distributed systems engineer focused on cloud-native platforms, event-driven architecture, and measurable product impact.",
     type: "website",
     locale: "en_US",
   },
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Samyak Jain | Principal Software Engineer",
     description:
-      "Principal Software Engineer specializing in Java Full Stack, Cloud-Native, and Distributed Systems.",
+      "Cloud-native backend engineer building resilient, scalable platforms with Java, Spring Boot, AWS, and Azure.",
   },
   robots: { index: true, follow: true },
 };
@@ -55,7 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrains.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

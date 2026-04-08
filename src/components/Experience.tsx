@@ -1,96 +1,61 @@
 "use client";
 
-import { useState } from "react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { experiences } from "@/data/resume";
-import { Building2, ChevronDown, ChevronUp } from "lucide-react";
 
 export function Experience() {
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({
-    infoobjects: true,
-    thoughtpearls: false,
-  });
-
-  const toggle = (id: string) =>
-    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
-
   return (
-    <section id="experience" className="section-padding section-alt">
-      <div className="max-w-4xl mx-auto">
+    <section id="experience" className="section-padding">
+      <div className="shell">
         <AnimatedSection>
-          <SectionHeading number="03" title="Experience" />
+          <SectionHeading
+            number="04"
+            title="Experience built through ownership, not just participation."
+            description="Across both roles, the pattern has been consistent: step into harder backend problems, improve the architecture, and leave the team with a stronger delivery foundation."
+          />
         </AnimatedSection>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-[var(--card-border)]" />
+        <div className="relative ml-4 border-l border-[rgba(96,234,255,0.24)] pl-8 md:ml-8 md:pl-12">
+          {experiences.map((experience, index) => (
+            <AnimatedSection key={experience.id} delay={index * 0.1}>
+              <article className="section-card hud-frame relative mb-8 rounded-[2rem] p-8 last:mb-0">
+                <div className="absolute -left-[3.1rem] top-10 hidden h-4 w-4 rounded-full border-4 border-[var(--background)] bg-[var(--primary)] shadow-[0_0_24px_rgba(96,234,255,0.4)] md:block" />
 
-          <div className="space-y-10">
-            {experiences.map((exp, i) => {
-              const isOpen = expanded[exp.id];
-              return (
-                <AnimatedSection key={exp.id} delay={i * 0.15}>
-                  <div className="relative pl-12 md:pl-16">
-                    {/* Timeline dot */}
-                    <div
-                      className="absolute left-2 md:left-4 top-1 w-4 h-4 rounded-full bg-accent 
-                                  border-4 border-[var(--background)] z-10 shadow-lg shadow-accent/20"
-                    />
-
-                    <div className="glass-card p-6">
-                      <div className="flex flex-col md:flex-row md:items-start justify-between gap-2 mb-4">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <Building2 size={16} className="text-accent" />
-                            <h3 className="font-bold text-[var(--foreground)] text-lg">
-                              {exp.company}
-                            </h3>
-                          </div>
-                          <p className="text-xs text-[var(--muted)] font-mono">{exp.location}</p>
-                        </div>
-                      </div>
-
-                      {/* Roles */}
-                      <div className="space-y-1 mb-4">
-                        {exp.roles.map((role) => (
-                          <div key={role.title} className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                            <span className="text-sm font-semibold text-[var(--foreground)]">
-                              {role.title}
-                            </span>
-                            <span className="text-xs font-mono text-accent">{role.period}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Toggle */}
-                      <button
-                        onClick={() => toggle(exp.id)}
-                        className="flex items-center gap-1 text-xs font-mono text-accent hover:text-accent/80 transition-colors mb-3"
-                      >
-                        {isOpen ? "Show less" : "Show highlights"}
-                        {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                      </button>
-
-                      {/* Highlights */}
-                      {isOpen && (
-                        <ul className="space-y-3">
-                          {exp.highlights.map((h, j) => (
-                            <li key={j} className="flex items-start gap-3">
-                              <span className="text-accent mt-1.5 text-xs shrink-0">▹</span>
-                              <span className="text-sm text-[var(--muted)] leading-relaxed">
-                                {h}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <div className="panel-header">
+                      <span>{experience.timeframe}</span>
+                      <span>Execution Log</span>
                     </div>
+                    <h3 className="mt-4 text-2xl font-semibold text-[var(--foreground)]">
+                      {experience.company}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted">{experience.location}</p>
                   </div>
-                </AnimatedSection>
-              );
-            })}
-          </div>
+                  <div className="flex flex-wrap gap-2">
+                    {experience.roles.map((role) => (
+                      <span key={role} className="primary-chip rounded-full px-3 py-2 text-xs">
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-6 max-w-3xl text-base leading-8 text-muted-strong">
+                  {experience.summary}
+                </p>
+
+                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                  {experience.highlights.map((highlight) => (
+                    <div key={highlight} className="hud-frame rounded-2xl p-5">
+                      <p className="text-sm leading-7 text-muted">{highlight}</p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            </AnimatedSection>
+          ))}
         </div>
       </div>
     </section>

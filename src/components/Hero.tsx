@@ -1,152 +1,182 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDown, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { personalInfo, roles } from "@/data/resume";
-import { useEffect, useState } from "react";
+import { ArrowRight, Download, Mail } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { personalInfo, proofPoints } from "@/data/resume";
 
 export function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          setDisplayText(currentRole.slice(0, displayText.length + 1));
-          if (displayText.length === currentRole.length) {
-            setTimeout(() => setIsDeleting(true), 2000);
-          }
-        } else {
-          setDisplayText(currentRole.slice(0, displayText.length - 1));
-          if (displayText.length === 0) {
-            setIsDeleting(false);
-            setRoleIndex((prev) => (prev + 1) % roles.length);
-          }
-        }
-      },
-      isDeleting ? 30 : 80
-    );
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, roleIndex]);
-
   return (
-    <section
-      id="hero"
-      className="min-h-screen flex items-center section-padding pt-24"
-    >
-      <div className="max-w-4xl">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="font-mono text-accent text-sm md:text-base mb-5"
-        >
-          Hi, my name is
-        </motion.p>
+    <section id="hero" className="relative overflow-hidden pt-28 md:pt-36">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[42rem] bg-[radial-gradient(circle_at_20%_18%,rgba(96,234,255,0.16),transparent_24%),radial-gradient(circle_at_75%_24%,rgba(139,255,176,0.12),transparent_20%)]" />
+      <div className="shell section-padding">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="hero-kicker mb-6 inline-flex rounded-full px-4 py-2 text-xs uppercase tracking-[0.28em]"
+              style={{ fontFamily: "var(--font-ibm-mono)" }}
+            >
+              Principal Software Engineer
+            </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="text-4xl sm:text-5xl md:text-7xl font-bold text-[var(--foreground)] mb-3"
-        >
-          {personalInfo.name}.
-        </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.08 }}
+              className="mb-6 max-w-xl text-sm uppercase tracking-[0.32em] text-muted"
+              style={{ fontFamily: "var(--font-ibm-mono)" }}
+            >
+              {personalInfo.heroTag}
+            </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="text-3xl sm:text-4xl md:text-6xl font-bold text-[var(--muted)] mb-6 h-[1.2em]"
-        >
-          <span>{displayText}</span>
-          <span className="inline-block w-[3px] h-[0.9em] bg-accent ml-1 animate-pulse align-middle" />
-        </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.14 }}
+              className="headline-serif max-w-5xl text-5xl leading-[0.92] text-[var(--foreground)] sm:text-6xl md:text-7xl xl:text-[6.1rem]"
+            >
+              Engineering
+              <br />
+              <span className="text-[var(--primary)]">distributed platforms</span>
+              <br />
+              <span className="headline-outline">with product-level impact.</span>
+            </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="text-base md:text-lg text-[var(--muted)] max-w-xl mb-10 leading-relaxed"
-        >
-          {personalInfo.shortBio}
-        </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.24 }}
+              className="mt-8 max-w-2xl text-base leading-8 text-muted md:text-xl"
+            >
+              {personalInfo.heroSummary}
+            </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1 }}
-          className="flex flex-wrap items-center gap-4"
-        >
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 px-7 py-3 font-mono text-sm text-accent border border-accent rounded-lg hover:bg-accent/10 transition-all"
-          >
-            View My Work
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-7 py-3 font-mono text-sm bg-accent text-[var(--accent-foreground)] rounded-lg hover:bg-accent/90 transition-all font-semibold"
-          >
-            Get In Touch
-          </a>
-        </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="hud-frame data-grid scanlines mt-8 max-w-2xl rounded-[1.6rem] p-5"
+            >
+              <div className="panel-header">
+                <span>System Status</span>
+                <span className="flex items-center gap-2 text-[var(--accent)]">
+                  <span className="status-dot" />
+                  Operational
+                </span>
+              </div>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                {[
+                  ["Focus", "Backend Architecture"],
+                  ["Mode", "Platform Ownership"],
+                  ["Region", "India / Remote"],
+                ].map(([label, value]) => (
+                  <div key={label} className="rounded-2xl border border-white/8 bg-black/20 p-4">
+                    <div className="text-[0.68rem] uppercase tracking-[0.28em] text-muted" style={{ fontFamily: "var(--font-ibm-mono)" }}>
+                      {label}
+                    </div>
+                    <div className="mt-2 text-sm font-medium text-[var(--foreground)]">{value}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
 
-        {/* Social links */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="flex items-center gap-5 mt-12"
-        >
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--muted)] hover:text-accent transition-colors hover:-translate-y-1 transform duration-200"
-            aria-label="GitHub"
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.38 }}
+              className="mt-10 flex flex-wrap gap-4"
+            >
+              <a href="#projects" className="primary-button">
+                View Selected Work
+                <ArrowRight size={16} />
+              </a>
+              <a href={`mailto:${personalInfo.email}`} className="secondary-button">
+                Let&apos;s Connect
+                <Mail size={16} />
+              </a>
+              <a href={personalInfo.resumeUrl} target="_blank" rel="noopener noreferrer" className="secondary-button">
+                Resume
+                <Download size={16} />
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.48 }}
+              className="mt-12 flex flex-wrap items-center gap-5"
+            >
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="secondary-button !h-12 !w-12 !rounded-full !px-0"
+              >
+                <FaLinkedinIn size={18} />
+              </a>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="secondary-button !h-12 !w-12 !rounded-full !px-0"
+              >
+                <FaGithub size={18} />
+              </a>
+              <p className="text-sm text-muted-strong">{personalInfo.availability}</p>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="relative"
           >
-            <FaGithub size={22} />
-          </a>
-          <a
-            href={personalInfo.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--muted)] hover:text-accent transition-colors hover:-translate-y-1 transform duration-200"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedin size={22} />
-          </a>
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="text-[var(--muted)] hover:text-accent transition-colors hover:-translate-y-1 transform duration-200"
-            aria-label="Email"
-          >
-            <Mail size={22} />
-          </a>
-          <div className="h-px w-24 bg-[var(--muted-foreground)] ml-2" />
-        </motion.div>
+            <div className="absolute -left-10 top-16 hidden h-56 w-56 rounded-full bg-[rgba(96,234,255,0.2)] blur-3xl lg:block" />
+            <div className="absolute -right-6 bottom-10 hidden h-52 w-52 rounded-full bg-[rgba(139,255,176,0.18)] blur-3xl lg:block" />
+            <div className="project-slat hidden lg:block">Built for scale</div>
+            <div className="section-card angled-panel relative p-5">
+              <div className="panel-header mb-4">
+                <span>Live Candidate Profile</span>
+                <span>Node 01</span>
+              </div>
+              <div className="angled-panel hud-frame data-grid rounded-[1.6rem] p-4">
+                <div className="relative overflow-hidden rounded-[1.3rem] bg-[radial-gradient(circle_at_top,#203245,transparent_60%),#0a1018]">
+                  <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[rgba(96,234,255,0.16)] to-transparent" />
+                  <Image
+                    src="/samyak.jpg"
+                    alt="Portrait of Samyak Jain"
+                    width={760}
+                    height={900}
+                    priority
+                    className="mx-auto h-auto w-full max-w-md object-contain"
+                  />
+                </div>
+              </div>
+              <div className="mt-5 grid gap-3 md:grid-cols-2">
+                {proofPoints.slice(0, 4).map((point) => (
+                  <div
+                    key={point.label}
+                    className="hud-frame rounded-2xl p-4 transition duration-300 hover:-translate-y-1 hover:border-[rgba(96,234,255,0.32)]"
+                  >
+                    <div className="text-[0.68rem] uppercase tracking-[0.28em] text-[var(--primary)]" style={{ fontFamily: "var(--font-ibm-mono)" }}>
+                      Metric
+                    </div>
+                    <div className="headline-serif mt-2 text-3xl leading-none text-[var(--foreground)]">{point.value}</div>
+                    <div className="mt-2 text-sm leading-6 text-muted">{point.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="hidden lg:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2"
-      >
-        <span className="text-xs font-mono text-[var(--muted)]">scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <ArrowDown size={16} className="text-accent" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 }
